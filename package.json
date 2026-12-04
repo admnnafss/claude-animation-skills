@@ -1,0 +1,26 @@
+{
+  "name": "nafsflow-claude-animation-skills",
+  "version": "1.0.0",
+  "description": "5 Custom Animation Skills for Claude Code + Remotion 9:16 Vertical Video Starter Template by nafsflow",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "typecheck": "tsc --noEmit",
+    "render:blender": "remotion render src/index.ts Blender3DScene out/blender-3d.mp4",
+    "render:map": "remotion render src/index.ts MapRouteScene out/map-route.mp4",
+    "render:cuby": "remotion render src/index.ts CubyRobotScene out/cuby-robot.mp4",
+    "render:hologram": "remotion render src/index.ts RobotHologramScene out/robot-hologram.mp4",
+    "render:dos": "remotion render src/index.ts DosTerminalScene out/dos-terminal.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.286",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}
