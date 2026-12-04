@@ -1,10 +1,10 @@
-# CLAUDE.md — Project Guidelines (nafsflow)
+# CLAUDE.md — Project Constitution (nafsflow)
 
-This repository is a **Remotion (React + TypeScript)** vertical video (`1080x1920`, `30fps`) starter kit bundled with 5 custom animation skills under `.claude/skills/`.
+This repository is a **Data-Driven Remotion (React + TypeScript)** vertical video (`1080x1920`, `30fps`) starter kit bundled with 5 modular custom animation skills under `.claude/skills/`.
 
-## Rules for Claude Code
-1. Always keep every animation **100% deterministic**: use `useCurrentFrame()`, `interpolate()`, `spring()`, and `random(seed)` from `remotion`. Never use `Math.random()`, `Date.now()`, or `setInterval`.
-2. Keep all scenes strictly **1080×1920 (9:16), 30fps** unless the user requests another aspect ratio.
-3. Register or update every composition in `src/Root.tsx` so it can be previewed in `npm run dev` and rendered immediately via `npx remotion render src/index.ts <CompositionId> out/<name>.mp4`.
-4. Maintain clean **nafsflow** brand styling (`FooterWatermark` component) and avoid external API keys that could fail during headless cloud rendering.
-5. After editing any TypeScript file, verify with `npm run typecheck`.
+## Architecture Rules (Anthropic Skill Best Practices)
+1. **Data-Driven First:** When a user invokes `/blender-3d`, `/map-route`, `/cuby-robot`, `/robot-hologram`, or `/dos-terminal`, read that skill's `references/schema.md` and update its typed object in `src/data/scenes-data.ts`. Do **not** rewrite entire scene components from scratch unless custom geometry is explicitly requested.
+2. **Deterministic Rendering Only:** Use `useCurrentFrame()`, `interpolate()`, `spring()`, and `random(seed)` from `remotion`. Never use `Math.random()`, `Date.now()`, or `setInterval()`.
+3. **Strict 9:16 Safe Zones:** All compositions stay `1080x1920`, `30fps`. Every scene wraps its content in `<SceneWrapper watermark={...} audioSrc={...}>` so brand watermarks and future `/sync-audio` tracks work automatically.
+4. **Closed-Loop Verification:** After any edit, run `npm run verify` (checks skill frontmatter, `references/schema.md`, `Root.tsx` registrations, deterministic rules, and `tsc --noEmit`).
+5. **Adding Future Skills (Plug-and-Play):** Add `.claude/skills/<new-skill>/SKILL.md` + `references/schema.md`, define its props extending `BaseSceneProps` in `src/lib/types.ts`, create `src/scenes/<NewScene>.tsx`, and register it in `src/Root.tsx`.

@@ -1,8 +1,17 @@
 import React from "react";
 import { AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { FooterWatermark } from "../components/FooterWatermark";
+import { SceneWrapper } from "../components/SceneWrapper";
+import type { MapRouteProps } from "../lib/types";
 
-export const MapRouteScene: React.FC = () => {
+export const MapRouteScene: React.FC<MapRouteProps> = ({
+  originLabel,
+  destinationLabel,
+  distanceKm,
+  durationMinutes,
+  routeColor,
+  watermark,
+  audioSrc,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -12,8 +21,8 @@ export const MapRouteScene: React.FC = () => {
     extrapolateRight: "clamp",
   });
   const arrived = routeProgress > 0.94;
-  const remMin = Math.max(1, Math.round(interpolate(routeProgress, [0, 1], [24, 1])));
-  const remKm = interpolate(routeProgress, [0, 1], [14.2, 0]).toFixed(1);
+  const remMin = Math.max(1, Math.round(interpolate(routeProgress, [0, 1], [durationMinutes, 1])));
+  const remKm = interpolate(routeProgress, [0, 1], [distanceKm, 0]).toFixed(1);
 
   const pinScale = spring({
     fps,
@@ -47,123 +56,92 @@ export const MapRouteScene: React.FC = () => {
   const pathD = routePts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
   const totalDash = 1100;
   const dashOffset = totalDash * (1 - routeProgress);
+  const startPt = routePts[0];
   const dest = routePts[routePts.length - 1];
 
   return (
     <AbsoluteFill style={{ background: "#0B111E", fontFamily: "Inter, system-ui, sans-serif" }}>
-      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-        {/* Extruded 3D City Blocks */}
-        {blocks.map((b) => {
-          const pad = 0.14;
-          const p1 = iso(b.gx + 1 - pad, b.gy + pad, 0);
-          const p2 = iso(b.gx + 1 - pad, b.gy + 1 - pad, 0);
-          const p3 = iso(b.gx + pad, b.gy + 1 - pad, 0);
-          const t0 = iso(b.gx + pad, b.gy + pad, b.h);
-          const t1 = iso(b.gx + 1 - pad, b.gy + pad, b.h);
-          const t2 = iso(b.gx + 1 - pad, b.gy + 1 - pad, b.h);
-          const t3 = iso(b.gx + pad, b.gy + 1 - pad, b.h);
-          return (
-            <g key={`${b.gx}-${b.gy}`}>
-              <polygon points={`${t3.x},${t3.y} ${t2.x},${t2.y} ${p2.x},${p2.y} ${p3.x},${p3.y}`} fill="#162033" />
-              <polygon points={`${t1.x},${t1.y} ${t2.x},${t2.y} ${p2.x},${p2.y} ${p1.x},${p1.y}`} fill="#1E2B42" />
-              <polygon points={`${t0.x},${t0.y} ${t1.x},${t1.y} ${t2.x},${t2.y} ${t3.x},${t3.y}`} fill="#273754" />
-            </g>
-          );
-        })}
+      <SceneWrapper watermark={watermark} audioSrc={audioSrc}>
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          {blocks.map((b) => {
+            const pad = 0.14;
+            const p1 = iso(b.gx + 1 - pad, b.gy + pad, 0);
+            const p2 = iso(b.gx + 1 - pad, b.gy + 1 - pad, 0);
+            const p3 = iso(b.gx + pad, b.gy + 1 - pad, 0);
+            const t0 = iso(b.gx + pad, b.gy + pad, b.h);
+            const t1 = iso(b.gx + 1 - pad, b.gy + pad, b.h);
+            const t2 = iso(b.gx + 1 - pad, b.gy + 1 - pad, b.h);
+            const t3 = iso(b.gx + pad, b.gy + 1 - pad, b.h);
+            return (
+              <g key={`${b.gx}-${b.gy}`}>
+                <polygon points={`${t3.x},${t3.y} ${t2.x},${t2.y} ${p2.x},${p2.y} ${p3.x},${p3.y}`} fill="#162033" />
+                <polygon points={`${t1.x},${t1.y} ${t2.x},${t2.y} ${p2.x},${p2.y} ${p1.x},${p1.y}`} fill="#1E2B42" />
+                <polygon points={`${t0.x},${t0.y} ${t1.x},${t1.y} ${t2.x},${t2.y} ${t3.x},${t3.y}`} fill="#273754" />
+              </g>
+            );
+          })}
 
-        {/* Glowing 3-Layer Route */}
-        <path
-          d={pathD}
-          fill="none"
-          stroke="rgba(245, 158, 11, 0.35)"
-          strokeWidth={34}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray={totalDash}
-          strokeDashoffset={dashOffset}
-        />
-        <path
-          d={pathD}
-          fill="none"
-          stroke="#F59E0B"
-          strokeWidth={18}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray={totalDash}
-          strokeDashoffset={dashOffset}
-        />
-        <path
-          d={pathD}
-          fill="none"
-          stroke="#FEF08A"
-          strokeWidth={6}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray={totalDash}
-          strokeDashoffset={dashOffset}
-        />
+          <path d={pathD} fill="none" stroke={routeColor} strokeOpacity={0.35} strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={totalDash} strokeDashoffset={dashOffset} />
+          <path d={pathD} fill="none" stroke={routeColor} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={totalDash} strokeDashoffset={dashOffset} />
+          <path d={pathD} fill="none" stroke="#FEF08A" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={totalDash} strokeDashoffset={dashOffset} />
 
-        {/* Destination Red Pin */}
-        <g transform={`translate(${dest.x}, ${dest.y - 10}) scale(${pinScale})`}>
-          <circle cx={0} cy={-44} r={28} fill="#EF4444" />
-          <polygon points="-24,-32 24,-32 0,0" fill="#EF4444" />
-          <circle cx={0} cy={-44} r={11} fill="#FFFFFF" />
-        </g>
+          {/* Origin label */}
+          <text x={Math.max(80, startPt.x - 100)} y={startPt.y + 42} fill="rgba(255,255,255,0.85)" fontSize={26} fontWeight={700}>
+            {originLabel}
+          </text>
 
-        {/* Subtle radar pulse */}
-        <circle
-          cx={dest.x}
-          cy={dest.y}
-          r={18 + ((t * 45) % 42)}
-          fill="none"
-          stroke="rgba(245,158,11,0.55)"
-          strokeWidth={3}
-        />
-      </svg>
+          {/* Destination Red Pin */}
+          <g transform={`translate(${dest.x}, ${dest.y - 10}) scale(${pinScale})`}>
+            <circle cx={0} cy={-44} r={28} fill="#EF4444" />
+            <polygon points="-24,-32 24,-32 0,0" fill="#EF4444" />
+            <circle cx={0} cy={-44} r={11} fill="#FFFFFF" />
+          </g>
 
-      {/* Glassmorphic Navigation HUD Card */}
-      <div
-        style={{
-          position: "absolute",
-          top: 260,
-          left: 86,
-          width: 470,
-          padding: 24,
-          borderRadius: 28,
-          background: "rgba(15, 23, 42, 0.86)",
-          border: "2.5px solid rgba(245, 158, 11, 0.48)",
-          display: "flex",
-          alignItems: "center",
-          gap: 24,
-        }}
-      >
+          <circle cx={dest.x} cy={dest.y} r={18 + ((t * 45) % 42)} fill="none" stroke={routeColor} strokeOpacity={0.55} strokeWidth={3} />
+        </svg>
+
+        {/* Glassmorphic Navigation HUD Card */}
         <div
           style={{
-            width: 88,
-            height: 88,
-            borderRadius: 22,
-            background: "#F59E0B",
+            position: "absolute",
+            top: 260,
+            left: 86,
+            width: 500,
+            padding: 24,
+            borderRadius: 28,
+            background: "rgba(15, 23, 42, 0.86)",
+            border: `2.5px solid ${routeColor}`,
             display: "flex",
             alignItems: "center",
-            justifyContent: "center",
-            fontSize: 44,
-            fontWeight: 900,
-            color: "#0F172A",
+            gap: 24,
           }}
         >
-          ▲
-        </div>
-        <div>
-          <div style={{ color: "#FFFFFF", fontSize: 44, fontWeight: 800 }}>
-            {arrived ? "Arrived" : `${remMin} mnt`}
+          <div
+            style={{
+              width: 88,
+              height: 88,
+              borderRadius: 22,
+              background: routeColor,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 44,
+              fontWeight: 900,
+              color: "#0F172A",
+            }}
+          >
+            ▲
           </div>
-          <div style={{ color: "#94A3B8", fontSize: 27, fontWeight: 600, marginTop: 4 }}>
-            {arrived ? "Lembang • 14.2 km" : `${remKm} km ke Lembang`}
+          <div>
+            <div style={{ color: "#FFFFFF", fontSize: 44, fontWeight: 800 }}>
+              {arrived ? "Arrived" : `${remMin} mnt`}
+            </div>
+            <div style={{ color: "#94A3B8", fontSize: 27, fontWeight: 600, marginTop: 4 }}>
+              {arrived ? `${destinationLabel} • ${distanceKm.toFixed(1)} km` : `${remKm} km ke ${destinationLabel}`}
+            </div>
           </div>
         </div>
-      </div>
-
-      <FooterWatermark />
+      </SceneWrapper>
     </AbsoluteFill>
   );
 };

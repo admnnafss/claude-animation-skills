@@ -1,5 +1,12 @@
 import React from "react";
 import { Composition } from "remotion";
+import {
+  defaultBlender3DProps,
+  defaultCubyRobotProps,
+  defaultDosTerminalProps,
+  defaultMapRouteProps,
+  defaultRobotHologramProps,
+} from "./data/scenes-data";
 import { Blender3DScene } from "./scenes/Blender3DScene";
 import { MapRouteScene } from "./scenes/MapRouteScene";
 import { CubyRobotScene } from "./scenes/CubyRobotScene";
@@ -16,6 +23,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+        defaultProps={defaultBlender3DProps}
       />
       <Composition
         id="MapRouteScene"
@@ -24,6 +32,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+        defaultProps={defaultMapRouteProps}
       />
       <Composition
         id="CubyRobotScene"
@@ -32,6 +41,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+        defaultProps={defaultCubyRobotProps}
       />
       <Composition
         id="RobotHologramScene"
@@ -40,6 +50,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+        defaultProps={defaultRobotHologramProps}
       />
       <Composition
         id="DosTerminalScene"
@@ -48,6 +59,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+        defaultProps={defaultDosTerminalProps}
       />
     </>
   );
