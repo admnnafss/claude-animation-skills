@@ -1,4 +1,4 @@
-# 🎬 Claude Animation Skills v2.0 (Data-Driven + Remotion) — by **nafsflow**
+# 🎬 Claude Animation Skills v2.0 (Data-Driven + Remotion) — by **Jingga Nafisha** (nafsflow)
 
 Kumpulan **6 Custom Animation Skills** bergaya produksi untuk **Claude Code** (Desktop & Android Tab *Code*) lengkap dengan **Remotion 9:16 Data-Driven Starter Template** (`1080×1920`, `30fps`) yang siap langsung di-preview, disinkronkan ke *voiceover*, diverifikasi otomatis, dan di-render menjadi video MP4.
 
@@ -93,9 +93,10 @@ claude-animation-skills/
 
 ---
 
-## 🌐 Dibuat oleh **Jingga Nafisha**
+## 🌐 Dibuat oleh **Jingga Nafisha** (nafsflow)
 
-- Website: **[nafsflow.com](https://nafsflow.com)**
+- Kreator / Maintainer: **Jingga Nafisha** *(Animation & AI Skills)*
+- Studio: **nafsflow** — **[nafsflow.com](https://nafsflow.com)**
 - WhatsApp: `0851 3488 2357`
 
 Bebas dipakai, dimodifikasi, dan dikembangkan untuk kebutuhan konten kreatif Anda!
