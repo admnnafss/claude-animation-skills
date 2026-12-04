@@ -38,4 +38,4 @@ Secangkir kopi susu kekinian mengandung sekitar 4 sendok makan gula (16g gula). 
 ```
 
 ---
-*Custom Skill by **nafsflow** · [nafsflow.com](https://nafsflow.com)*
+*Custom Skill by **Jingga Nafisha** · [nafsflow.com](https://nafsflow.com)*

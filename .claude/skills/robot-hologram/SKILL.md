@@ -33,4 +33,4 @@ Visualisasikan arsitektur masa depan Autonomous AI Agent dengan status "NEURAL A
 ```
 
 ---
-*Custom Skill by **nafsflow** · [nafsflow.com](https://nafsflow.com)*
+*Custom Skill by **Jingga Nafisha** · [nafsflow.com](https://nafsflow.com)*

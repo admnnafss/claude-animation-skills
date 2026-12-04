@@ -40,4 +40,4 @@ Inisialisasi sistem Nafsflow OS, muat 5 modul custom skill animasi dengan status
 ```
 
 ---
-*Custom Skill by **nafsflow** · [nafsflow.com](https://nafsflow.com)*
+*Custom Skill by **Jingga Nafisha** · [nafsflow.com](https://nafsflow.com)*

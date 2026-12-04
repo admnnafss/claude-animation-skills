@@ -89,9 +89,9 @@ claude-animation-skills/
 
 ---
 
-## 🌐 Dibuat oleh **nafsflow**
+## 🌐 Dibuat oleh **Jingga Nafisha**
 
 - Website: **[nafsflow.com](https://nafsflow.com)**
-- Kontak: `0851 3488 2357`
+- WhatsApp: `0851 3488 2357`
 
 Bebas dipakai, dimodifikasi, dan dikembangkan untuk kebutuhan konten kreatif Anda!

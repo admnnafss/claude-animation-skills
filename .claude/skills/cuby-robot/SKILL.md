@@ -39,4 +39,4 @@ Jelaskan singkat bagaimana AI mengubah suara kita menjadi teks: tampilkan Cuby m
 ```
 
 ---
-*Custom Skill by **nafsflow** · [nafsflow.com](https://nafsflow.com)*
+*Custom Skill by **Jingga Nafisha** · [nafsflow.com](https://nafsflow.com)*

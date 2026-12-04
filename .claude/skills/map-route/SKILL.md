@@ -37,4 +37,4 @@ Rute perjalanan dari Stasiun Bandung menuju Lembang, total jarak 14.2 km dengan 
 ```
 
 ---
-*Custom Skill by **nafsflow** · [nafsflow.com](https://nafsflow.com)*
+*Custom Skill by **Jingga Nafisha** · [nafsflow.com](https://nafsflow.com)*
