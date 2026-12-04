@@ -10,6 +10,7 @@ const EXPECTED_SKILLS = [
   { name: "cuby-robot", compId: "CubyRobotScene" },
   { name: "robot-hologram", compId: "RobotHologramScene" },
   { name: "dos-terminal", compId: "DosTerminalScene" },
+  { name: "sync-audio", compId: null },
 ];
 
 let failures = 0;
@@ -42,9 +43,12 @@ for (const sk of EXPECTED_SKILLS) {
 console.log("\n2. Checking src/Root.tsx & deterministic animation rules:");
 const rootTsx = fs.readFileSync(path.join(ROOT, "src", "Root.tsx"), "utf8");
 for (const sk of EXPECTED_SKILLS) {
+  if (!sk.compId) continue;
   if (rootTsx.includes(`id="${sk.compId}"`)) pass(`Composition "${sk.compId}" registered in Root.tsx`);
   else fail(`Composition "${sk.compId}" NOT found in src/Root.tsx`);
 }
+if (fs.existsSync(path.join(ROOT, "scripts", "sync-audio.mjs"))) pass("scripts/sync-audio.mjs present");
+else fail("Missing scripts/sync-audio.mjs");
 
 const scenesDir = path.join(ROOT, "src", "scenes");
 for (const file of fs.readdirSync(scenesDir).filter((f) => f.endsWith(".tsx"))) {

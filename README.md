@@ -1,18 +1,19 @@
 # 🎬 Claude Animation Skills v2.0 (Data-Driven + Remotion) — by **nafsflow**
 
-Kumpulan **5 Custom Animation Skills** bergaya produksi untuk **Claude Code** (Desktop & Android Tab *Code*) lengkap dengan **Remotion 9:16 Data-Driven Starter Template** (`1080×1920`, `30fps`) yang siap langsung di-preview, diverifikasi otomatis, dan di-render menjadi video MP4.
+Kumpulan **6 Custom Animation Skills** bergaya produksi untuk **Claude Code** (Desktop & Android Tab *Code*) lengkap dengan **Remotion 9:16 Data-Driven Starter Template** (`1080×1920`, `30fps`) yang siap langsung di-preview, disinkronkan ke *voiceover*, diverifikasi otomatis, dan di-render menjadi video MP4.
 
 ---
 
-## ✨ 5 Custom Skills yang Tersedia
+## ✨ 6 Custom Skills yang Tersedia
 
-| Slash Command | Gaya Visual | Komposisi Remotion |
+| Slash Command | Gaya Visual / Fungsi | Komposisi / Output |
 | :--- | :--- | :--- |
 | **`/blender-3d`** | Animasi 3D *isometric clay* & pencahayaan studio lembut (3 tema: `emerald`, `pastel`, `dark`) | `Blender3DScene` |
 | **`/map-route`** | Peta kota 3D *dark-mode*, rute bercahaya otomatis & kartu ETA *glassmorphism* | `MapRouteScene` |
 | **`/cuby-robot`** | Maskot robot kubus Android **Cuby** dengan visor ekspresif & *waveform* suara | `CubyRobotScene` |
 | **`/robot-hologram`** | Proyeksi hologram *sci-fi* cyan, *wireframe* robot AI, cincin HUD & efek *glitch* | `RobotHologramScene` |
 | **`/dos-terminal`** | Layar monitor CRT retro MS-DOS hijau fosfor, kotak ASCII & *progress bar* | `DosTerminalScene` |
+| **`/sync-audio`** | Deteksi jeda *voiceover* otomatis (FFmpeg) → peta durasi frame untuk semua scene | `src/data/audio-timeline.json` |
 
 ---
 
